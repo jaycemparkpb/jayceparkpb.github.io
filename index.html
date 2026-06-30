@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!--
+  JaycePark.pb — "link in bio" page
+  ------------------------------------------------
+  This is a single, self-contained web page. Everything (the content,
+  the styling, and the small bits of polish) lives in this one file, so
+  you can open it by double-clicking, or upload it to any host as-is.
+
+  How it's organized:
+    1. <head>  -> page settings + all the styling (CSS) lives in <style>
+    2. <body>  -> the actual content you see: header, buttons, footer
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!--
+    This line makes the page mobile-friendly. It tells phones to use their
+    real screen width instead of pretending to be a desktop and zooming out.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JaycePark.pb — Earned, Not Given.</title>
+
+  <style>
+    /*
+      ---------------------------------------------------------------
+      COLOR PALETTE
+      ---------------------------------------------------------------
+      These ":root" variables are like reusable color labels. Define a
+      color once here, then use it anywhere below with var(--name).
+      Want to tweak the look later? Change a value here and it updates
+      everywhere automatically.
+    */
+    :root {
+      --ocean-navy: #0d0d0f;     /* deep black: main background           */
+      --navy-deep:  #000000;     /* pure black: used for depth/shadows    */
+      --crisp-white: #f7fafc;    /* crisp white: main text                */
+      --sand: #e6d2b5;           /* warm sandy neutral: accents/tagline   */
+      --seafoam: #2ee6c4;        /* bright aqua/seafoam: the button pop    */
+      --seafoam-dark: #16b89a;   /* slightly darker seafoam for hovers    */
+    }
+
+    /*
+      A tiny reset so the page looks the same across browsers:
+      remove default margins and make sizing predictable.
+    */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; /* padding/borders count INSIDE an element's width */
+    }
+
+    /*
+      ---------------------------------------------------------------
+      PAGE BACKGROUND + BASE TEXT
+      ---------------------------------------------------------------
+      A subtle top-to-bottom gradient gives that "cinematic coastal"
+      depth instead of a flat block of navy.
+    */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--ocean-navy) 0%, var(--navy-deep) 100%);
+      color: var(--crisp-white);
+      min-height: 100vh;          /* fill at least the full screen height */
+      display: flex;              /* center everything horizontally...     */
+      flex-direction: column;     /* ...and stack header/links/footer top-to-bottom */
+      align-items: center;
+      padding: 48px 20px;         /* breathing room on the sides           */
+    }
+
+    /*
+      A centered column that holds all the content. Capped at 440px wide
+      so it looks great on phones AND doesn't stretch too wide on desktop.
+    */
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1; /* grow to push the footer toward the bottom */
+    }
+
+    /*
+      ---------------------------------------------------------------
+      HEADER: brand name + tagline
+      ---------------------------------------------------------------
+    */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    /*
+      The profile photo — a circle with a thin seafoam ring and a soft glow,
+      so it feels like a polished pro-athlete headshot against the black.
+      "object-fit: cover" crops the photo to fill the circle without squishing.
+    */
+    .profile-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;          /* makes the square image a circle */
+      object-fit: cover;
+      border: 3px solid var(--seafoam);
+      box-shadow: 0 8px 28px rgba(46, 230, 196, 0.25);
+      margin-bottom: 20px;
+    }
+
+    /* The brand name — big and bold, the star of the show. */
+    .brand {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    /* The ".pb" part gets the seafoam accent so the brand pops. */
+    .brand .accent {
+      color: var(--seafoam);
+    }
+
+    /*
+      The tagline — uppercase, spaced out, in warm sand.
+      That wide letter-spacing gives it a confident, "pro athlete" feel.
+    */
+    .tagline {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--sand);
+    }
+
+    /*
+      ---------------------------------------------------------------
+      LINK BUTTONS
+      ---------------------------------------------------------------
+      ".links" is the vertical stack of buttons.
+      Each ".btn" is one big, tappable link.
+    */
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 16px; /* even space between each button */
+    }
+
+    .btn {
+      /* Make the whole button a tap target, not just the text */
+      display: flex;               /* lets the icon + label sit side by side */
+      align-items: center;         /* line them up vertically in the middle */
+      justify-content: center;     /* keep them centered as a group */
+      gap: 10px;                   /* space between the icon and the label */
+      width: 100%;
+      padding: 18px 24px;
+      text-decoration: none;       /* remove the default link underline */
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 14px;         /* soft, modern rounded corners */
+      /* A gentle fade when you hover/tap so it feels responsive */
+      transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    /*
+      The icons are inline SVGs (drawn with code, so they stay crisp at any
+      size and never need separate image files). This sizes them and makes
+      them inherit the button's text color automatically.
+    */
+    .btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;              /* never let the icon get squished */
+    }
+
+    /*
+      The social buttons: subtle "glass" style — translucent white fill
+      with a thin border. Clean and uncluttered against the navy.
+    */
+    .btn-social {
+      background-color: rgba(247, 250, 252, 0.06);
+      color: var(--crisp-white);
+      border: 1px solid rgba(247, 250, 252, 0.18);
+    }
+
+    /* On hover, brighten the fill and nudge the seafoam border in. */
+    .btn-social:hover {
+      background-color: rgba(247, 250, 252, 0.12);
+      border-color: var(--seafoam);
+      transform: translateY(-2px); /* lift up slightly */
+    }
+
+    /*
+      The "Book a Lesson" button: this is the one we want to POP, so it
+      uses the bright seafoam as a solid fill with dark navy text.
+    */
+    .btn-primary {
+      background-color: var(--seafoam);
+      color: var(--navy-deep);
+      box-shadow: 0 8px 24px rgba(46, 230, 196, 0.25); /* a soft seafoam glow */
+    }
+
+    .btn-primary:hover {
+      background-color: var(--seafoam-dark);
+      transform: translateY(-2px);
+    }
+
+    /*
+      ---------------------------------------------------------------
+      FOOTER
+      ---------------------------------------------------------------
+    */
+    .footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--sand);
+      opacity: 0.8;
+    }
+
+    /*
+      ---------------------------------------------------------------
+      MOBILE TWEAKS
+      ---------------------------------------------------------------
+      On very small screens, shrink the brand name a touch so it never
+      feels cramped. (Most of the layout is already fluid above.)
+    */
+    @media (max-width: 360px) {
+      .brand { font-size: 2rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Everything lives inside this centered column -->
+  <div class="page">
+
+    <!-- ===== HEADER: profile photo + brand name + tagline ===== -->
+    <header class="header">
+      <!--
+        Profile photo. It loads from a file named "profile.jpg" that sits in
+        the SAME folder as this page. Drop your photo in there with that exact
+        name and it shows up here. (The "alt" text is shown if the image is
+        ever missing, and helps screen readers.)
+      -->
+      <img class="profile-photo" src="profile.png" alt="Jayce Park on the pickleball court" />
+      <h1 class="brand">JaycePark<span class="accent">.pb</span></h1>
+      <p class="tagline">Student. Competitor. Coach.</p>
+    </header>
+
+    <!-- ===== LINK BUTTONS ===== -->
+    <!--
+      Each button is an <a> (a link).
+        - href   = where it goes
+        - target="_blank" opens it in a new tab
+        - rel="noopener noreferrer" is a small security best-practice
+          that goes with target="_blank"
+    -->
+    <nav class="links">
+      <!--
+        Each button holds an <svg> icon followed by the label text.
+        The icons use "fill: currentColor", so they automatically match
+        whatever text color the button has — no extra coloring needed.
+      -->
+      <a class="btn btn-social" href="https://instagram.com/jaycepark.pb" target="_blank" rel="noopener noreferrer">
+        <!-- Instagram icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2c2.7 0 3.05.01 4.12.06 1.06.05 1.79.22 2.43.46.66.26 1.22.6 1.77 1.15.55.55.89 1.11 1.15 1.77.24.64.41 1.37.46 2.43.05 1.07.06 1.42.06 4.12s-.01 3.05-.06 4.12c-.05 1.06-.22 1.79-.46 2.43-.26.66-.6 1.22-1.15 1.77-.55.55-1.11.89-1.77 1.15-.64.24-1.37.41-2.43.46-1.07.05-1.42.06-4.12.06s-3.05-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.46-.66-.26-1.22-.6-1.77-1.15-.55-.55-.89-1.11-1.15-1.77-.24-.64-.41-1.37-.46-2.43C2.01 15.05 2 14.7 2 12s.01-3.05.06-4.12c.05-1.06.22-1.79.46-2.43.26-.66.6-1.22 1.15-1.77.55-.55 1.11-.89 1.77-1.15.64-.24 1.37-.41 2.43-.46C8.95 2.01 9.3 2 12 2zm0 1.8c-2.66 0-2.97.01-4.02.06-.97.04-1.5.21-1.85.34-.46.18-.8.4-1.15.74-.34.35-.56.69-.74 1.15-.13.35-.3.88-.34 1.85-.05 1.05-.06 1.36-.06 4.02s.01 2.97.06 4.02c.04.97.21 1.5.34 1.85.18.46.4.8.74 1.15.35.34.69.56 1.15.74.35.13.88.3 1.85.34 1.05.05 1.36.06 4.02.06s2.97-.01 4.02-.06c.97-.04 1.5-.21 1.85-.34.46-.18.8-.4 1.15-.74.34-.35.56-.69.74-1.15.13-.35.3-.88.34-1.85.05-1.05.06-1.36.06-4.02s-.01-2.97-.06-4.02c-.04-.97-.21-1.5-.34-1.85-.18-.46-.4-.8-.74-1.15-.35-.34-.69-.56-1.15-.74-.35-.13-.88-.3-1.85-.34-1.05-.05-1.36-.06-4.02-.06zm0 3.06A5.14 5.14 0 1 1 12 17.14 5.14 5.14 0 0 1 12 6.86zm0 8.48A3.34 3.34 0 1 0 12 8.66a3.34 3.34 0 0 0 0 6.68zm6.54-8.68a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/>
+        </svg>
+        Instagram
+      </a>
+
+      <a class="btn btn-social" href="https://youtube.com/@jayceparkpb" target="_blank" rel="noopener noreferrer">
+        <!-- YouTube icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.57V8.43L15.82 12 9.6 15.57z"/>
+        </svg>
+        YouTube
+      </a>
+
+      <a class="btn btn-social" href="https://tiktok.com/@jayceparkpb" target="_blank" rel="noopener noreferrer">
+        <!-- TikTok icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M16.6 5.82a4.28 4.28 0 0 1-1.04-2.82h-3.2v12.86a2.59 2.59 0 0 1-2.59 2.5 2.59 2.59 0 0 1-2.59-2.59 2.59 2.59 0 0 1 3.39-2.46V7.86a5.8 5.8 0 0 0-.8-.05A5.78 5.78 0 0 0 4 13.59a5.78 5.78 0 0 0 9.86 4.09 5.78 5.78 0 0 0 1.7-4.09V8.93a7.42 7.42 0 0 0 4.34 1.39V7.12a4.28 4.28 0 0 1-3.3-1.3z"/>
+        </svg>
+        TikTok
+      </a>
+
+      <!--
+        Placeholder for now: href="#" just stays on the page.
+        When you have the real booking link, replace the "#" below.
+      -->
+      <a class="btn btn-primary" href="#">
+        <!-- Calendar icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zm13 8H4v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9zM6 6H5a1 1 0 0 0-1 1v1h16V7a1 1 0 0 0-1-1h-1v1a1 1 0 1 1-2 0V6H8v1a1 1 0 0 1-2 0V6z"/>
+        </svg>
+        Book a Lesson
+      </a>
+    </nav>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <p>© JaycePark.pb</p>
+    </footer>
+
+  </div>
+</body>
+</html>
